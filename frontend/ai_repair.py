@@ -12,7 +12,7 @@ from google.genai import errors, types
 from httpx import HTTPError as HttpTransportError
 
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 logger = logging.getLogger(__name__)
 _EVIDENCE_TEXT_FIELDS = (
     "finding",
