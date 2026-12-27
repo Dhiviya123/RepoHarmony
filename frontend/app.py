@@ -1,3 +1,4 @@
+import os
 import base64
 import difflib
 import html
@@ -15,8 +16,12 @@ else:
     from ai_repair import RepairGenerationError, generate_repair_suggestion
 
 
-ANALYSIS_ENDPOINT = "http://127.0.0.1:8000/analyze"
-VALIDATION_ENDPOINT = "http://127.0.0.1:8000/validate"
+API_BASE_URL = os.getenv(
+    "API_BASE_URL", "http://127.0.0.1:8000"
+).rstrip("/")
+
+ANALYSIS_ENDPOINT = f"{API_BASE_URL}/analyze"
+VALIDATION_ENDPOINT = f"{API_BASE_URL}/validate"
 ANALYSIS_TIMEOUT_SECONDS = 60
 
 
